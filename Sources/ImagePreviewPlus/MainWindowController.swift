@@ -1086,6 +1086,59 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
         showToast(message)
     }
 
+    // MARK: - Copy Image to Clipboard (⌘C)
+
+    @objc func copy(_ sender: Any?) {
+        guard let item = currentItem else { return }
+        let url = item.url
+        let pendingTurns = rotationQueue.pendingQuarterTurns(for: url)
+        let cropRect = isCropMode ? cropOverlay?.cropRectPixels : nil
+        let cachedFull = mainCache.get(url: url, variant: .full)?.cgImage
+        let fallbackDisplayed = canvasView.currentImage?.cgImage
+
+        Task { @MainActor [weak self] in
+            let encoded: (png: Data?, tiff: Data?)? = await Task.detached(priority: .userInitiated) {
+                let cgImage = cachedFull ?? ImageDecoder.decodeFullResolution(url: url)?.cgImage ?? fallbackDisplayed
+                guard var working = cgImage else { return nil }
+
+                if pendingTurns != 0, let rotated = ImageRotator.rotateCGImage(working, quarterTurnsClockwise: pendingTurns) {
+                    working = rotated
+                }
+
+                if let cropRect {
+                    let bounds = CGRect(x: 0, y: 0, width: working.width, height: working.height)
+                    let clamped = cropRect.integral.intersection(bounds)
+                    if !clamped.isNull, clamped.width >= 1, clamped.height >= 1, let cropped = working.cropping(to: clamped) {
+                        working = cropped
+                    }
+                }
+
+                let rep = NSBitmapImageRep(cgImage: working)
+                let pngData = rep.representation(using: .png, properties: [:])
+                let tiffData = rep.representation(using: .tiff, properties: [:])
+                return (pngData, tiffData)
+            }.value
+
+            guard let self, let encoded, (encoded.png != nil || encoded.tiff != nil) else {
+                self?.showToast("Could not copy image to clipboard")
+                return
+            }
+
+            let pasteboard = NSPasteboard.general
+            pasteboard.clearContents()
+            let pbItem = NSPasteboardItem()
+            if let png = encoded.png {
+                pbItem.setData(png, forType: .png)
+            }
+            if let tiff = encoded.tiff {
+                pbItem.setData(tiff, forType: .tiff)
+            }
+            pasteboard.writeObjects([pbItem])
+
+            self.showToast(cropRect != nil ? "Copied cropped area to clipboard" : "Copied image to clipboard")
+        }
+    }
+
     // MARK: - Zoom Menu Actions
 
     @objc func zoomInAction(_ sender: Any?) {
@@ -1344,6 +1397,9 @@ extension MainWindowController: NSMenuItemValidation {
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         guard let action = menuItem.action else { return true }
         switch action {
+        case #selector(NSText.copy(_:)):
+            menuItem.title = isCropMode ? "Copy Cropped Image" : "Copy Image"
+            return currentItem != nil
         case #selector(rotateLeft(_:)), #selector(rotateRight(_:)):
             return !isCropMode && (currentItem?.format.canRotate ?? false)
         case #selector(toggleCropMode(_:)):

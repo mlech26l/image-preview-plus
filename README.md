@@ -1,4 +1,4 @@
-# Image Preview Plus
+# 🖼️ Image Preview Plus
 
 **A fast, lightweight, native macOS image viewer for the 90% of workflows Apple Preview can't handle — without the weight of a photo library.**
 
@@ -10,55 +10,56 @@ macOS's built-in **Preview** opens quickly, but lacks everyday basics: flipping 
 
 ---
 
-## Why Image Preview Plus?
+## ⚡ Why Image Preview Plus?
 
-| | Apple Preview | Lightroom / Photos | **Image Preview Plus** |
-| --- | --- | --- | --- |
-| Instant open, no import or database | Yes | No | **Yes** |
-| Flip through a folder with `←` `→` or swipe | Awkward | Yes | **Yes** |
-| Folder thumbnail browser | No | Yes | **Yes** |
-| Star favorites & move picks to a folder | No | Heavy catalog | **Yes** (`.imagepreviewplus.json`) |
-| Lossless JPEG/HEIC rotation & free-form crop | Limited | Yes | **Yes** |
-| Native AppKit + GPU-composited rendering | Yes | Mixed | **Yes** |
+| Feature | Apple Preview | Lightroom / Photos | **Image Preview Plus** |
+| --- | :---: | :---: | :---: |
+| Instant open, no import or database | ✅ | ❌ | ✅ |
+| Flip through a folder with `←` `→` or swipe | ⚠️ Awkward | ✅ | ✅ |
+| Folder thumbnail browser | ❌ | ✅ | ✅ |
+| Star favorites & move picks to a folder | ❌ | ⚠️ Heavy catalog | ✅ `.imagepreviewplus.json` |
+| Lossless JPEG/HEIC rotation & free-form crop | ⚠️ Limited | ✅ | ✅ |
+| Native AppKit + GPU-composited rendering | ✅ | ⚠️ Mixed | ✅ |
 
 ---
 
-## Built for Fast Folder Culling
+## 📂 Built for Fast Folder Culling
 
 Open any single image or drop a folder onto the app — it displays the first image immediately, scans the rest of the folder in Finder-style natural order (`IMG_2.jpg` before `IMG_10.jpg`), and prefetches neighboring images in the background so stepping through hundreds of photos feels instantaneous.
 
 ![Image Preview Plus — Folder Browser and Culling Actions](docs/images/folder-browser.png)
 
-### Key Features
+### ✨ Key Features
 
-- **Instant folder browsing**: Open one file and immediately step through its entire folder with arrow keys, two-finger trackpad swipes, Magic Mouse swipes, or hover arrows. Live folder watching tracks external additions, renames, and removals without losing your place.
-- **GPU-composited zoom & pan**: Zoom with mouse scroll wheel, trackpad pinch, `⌘`/`⌃`-scroll, or Chrome/Firefox-style keyboard shortcuts (`⌘+` / `⌘=` / `⌘−` / `⌘0`). Decodes downsampled to screen size for instant stepping and seamlessly upgrades to full resolution when zoomed in.
-- **Lossless rotation**: Press `⌘L` or `⌘R` to rotate instantly. JPEG and HEIC files update only their orientation tag via Apple ImageIO (`CGImageDestinationCopyImageSource`) so pixel data is untouched; PNGs rotate losslessly. Rapid presses coalesce into a single atomic background write that preserves file creation dates.
-- **Free-form crop mode (`C`)**: Drag corner or edge handles with a dimmed surround, rule-of-thirds guides, and a live pixel size & aspect ratio readout (`3024 × 3024 • 1:1`). Overwrite safely with **Save** (confirmation with *"Don't ask again"*) or export a new file with **Save As…** while preserving EXIF and color profiles.
-- **Starring without a database (`S`)**: Toggle stars on your favorite shots and filter the Browser to **Starred** only. Picks are saved atomically in a tiny hidden `.imagepreviewplus.json` inside the folder (created only when you star your first photo, with automatic fallback to Application Support on read-only volumes).
-- **Safe one-click culling**: Move starred photos into a `Selected/` subfolder (instant same-volume rename), **Move to…**, or **Copy to…** with progress bar, cancellation, and **Reveal in Finder**. Never deletes files and never overwrites name collisions (`IMG_0412 (1).HEIC`).
-- **Collapsible sidebar (`⌥⌘S`)**: Hidden on first launch, remembers its open state and width. Houses both the **Info** tab (file details, EXIF camera/lens/exposure data, GPS coordinates with Apple Maps link) and the **Browser** tab (lazy thumbnails, filter, and batch actions).
+- **⚡ Instant folder browsing**: Open one file and immediately step through its entire folder with arrow keys, two-finger trackpad swipes, Magic Mouse swipes, or hover arrows. Live folder watching tracks external additions, renames, and removals without losing your place.
+- **🔍 GPU-composited zoom & pan**: Zoom with mouse scroll wheel, trackpad pinch, `⌘`/`⌃`-scroll, or Chrome/Firefox-style keyboard shortcuts (`⌘+` / `⌘=` / `⌘−` / `⌘0`). Decodes downsampled to screen size for instant stepping and seamlessly upgrades to full resolution when zoomed in.
+- **🔄 Lossless rotation**: Press `⌘L` or `⌘R` to rotate instantly. JPEG and HEIC files update only their orientation tag via Apple ImageIO (`CGImageDestinationCopyImageSource`) so pixel data is untouched; PNGs rotate losslessly. Rapid presses coalesce into a single atomic background write that preserves file creation dates.
+- **✂️ Free-form crop mode (`C`)**: Drag corner or edge handles with a dimmed surround, rule-of-thirds guides, and a live pixel size & aspect ratio readout (`3024 × 3024 • 1:1`). Overwrite safely with **Save** (confirmation with *"Don't ask again"*) or export a new file with **Save As…** while preserving EXIF and color profiles.
+- **⭐ Starring without a database (`S`)**: Toggle stars on your favorite shots and filter the Browser to **Starred** only. Picks are saved atomically in a tiny hidden `.imagepreviewplus.json` inside the folder (created only when you star your first photo, with automatic fallback to Application Support on read-only volumes).
+- **📦 Safe one-click culling**: Move starred photos into a `Selected/` subfolder (instant same-volume rename), **Move to…**, or **Copy to…** with progress bar, cancellation, and **Reveal in Finder**. Never deletes files and never overwrites name collisions (`IMG_0412 (1).HEIC`).
+- **🗂️ Collapsible sidebar (`⌥⌘S`)**: Hidden on first launch, remembers its open state and width. Houses both the **Info** tab (file details, EXIF camera/lens/exposure data, GPS coordinates with Apple Maps link) and the **Browser** tab (lazy thumbnails, filter, and batch actions).
 
 ---
 
-## Supported Formats
+## 🧩 Supported Formats
 
 | Format | View | Lossless Rotate | Crop / Save |
-| --- | --- | --- | --- |
-| **JPEG** | Yes | Yes (EXIF tag only) | Save & Save As |
-| **PNG** | Yes | Yes (lossless pixels) | Save & Save As |
-| **HEIC / HEIF** | Yes | Yes (orientation tag only) | Save & Save As |
-| **WebP** | Yes | — | Save As PNG / JPEG |
-| **GIF** | Yes (animated) | — | — |
-| **AVIF, JPEG XL, TIFF, BMP** | Yes (via Apple ImageIO) | — | Save As PNG / JPEG |
+| --- | :---: | :---: | :---: |
+| **JPEG** | ✅ | ✅ EXIF tag only | ✅ Save & Save As |
+| **PNG** | ✅ | ✅ Lossless pixels | ✅ Save & Save As |
+| **HEIC / HEIF** | ✅ | ✅ Orientation tag only | ✅ Save & Save As |
+| **WebP** | ✅ | ❌ | ⚠️ Save As PNG / JPEG |
+| **GIF** | ✅ Animated | ❌ | ❌ |
+| **AVIF, JPEG XL, TIFF, BMP** | ✅ via ImageIO | ❌ | ⚠️ Save As PNG / JPEG |
 
 ---
 
-## Keyboard Shortcuts
+## ⌨️ Keyboard Shortcuts
 
 | Action | Shortcut |
 | --- | --- |
 | Open image or folder | `⌘O` |
+| Copy image to clipboard | `⌘C` |
 | Next / previous image | `→` / `←` or two-finger swipe |
 | First / last image | `Home` / `End` |
 | Zoom in / out | `⌘+` / `⌘=` / `⌘−`, mouse wheel, pinch, `⌘`/`⌃`-scroll |
@@ -73,13 +74,13 @@ Open any single image or drop a folder onto the app — it displays the first im
 
 ---
 
-## Build & Install
+## 🛠️ Build & Install
 
 ### Requirements
 
-- **Apple Silicon Mac** (`arm64`)
-- **macOS 26** or newer
-- **Xcode Command Line Tools** (`xcode-select --install`) — no full Xcode.app install needed
+- **💻 Apple Silicon Mac** (`arm64`)
+- **🍎 macOS 26** or newer
+- **🧰 Xcode Command Line Tools** (`xcode-select --install`) — no full Xcode.app install needed
 
 ### Build the `.app` bundle
 
@@ -109,7 +110,7 @@ cp -R "build/Image Preview Plus.app" /Applications/
 
 ---
 
-## Architecture & Testing
+## 🏗️ Architecture & Testing
 
 Image Preview Plus is written in pure Swift with zero third-party dependencies:
 
@@ -124,6 +125,6 @@ swift test --enable-swift-testing --disable-xctest
 
 ---
 
-## License
+## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.

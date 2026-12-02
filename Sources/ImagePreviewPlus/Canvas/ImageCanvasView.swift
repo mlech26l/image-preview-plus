@@ -601,17 +601,14 @@ final class ImageCanvasView: NSView {
         }
     }
 
-    /// Returns a vertical scroll delta where rolling a physical wheel up/forward is always positive
-    /// (zoom in) and rolling down/backward is always negative (zoom out), regardless of macOS Natural Scrolling.
+    /// Returns the vertical scroll delta as delivered by macOS and any mouse utilities (such as LinearMouse),
+    /// where positive zooms in and negative zooms out.
     private func normalizedWheelDeltaY(for event: NSEvent) -> CGFloat {
-        let baseDelta: CGFloat
         if event.hasPreciseScrollingDeltas {
-            baseDelta = event.scrollingDeltaY
-        } else {
-            // Discrete mouse wheels report lines/clicks in deltaY (and sometimes scaled pixels in scrollingDeltaY)
-            baseDelta = abs(event.deltaY) > 0.0001 ? event.deltaY : event.scrollingDeltaY
+            return event.scrollingDeltaY
         }
-        return event.isDirectionInvertedFromDevice ? -baseDelta : baseDelta
+        // Discrete mouse wheels report lines/clicks in deltaY (and sometimes scaled pixels in scrollingDeltaY)
+        return abs(event.deltaY) > 0.0001 ? event.deltaY : event.scrollingDeltaY
     }
 
     override func swipe(with event: NSEvent) {
